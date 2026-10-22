@@ -22,7 +22,7 @@ It pops up another window (i.e., the \emph{user-i window}),
     and this request is sent to the IdP's \emph{authorization endpoint} where tokens are issued \cite{rfc6749,OpenIDConnect}.
 After authenticating the user, the IdP issues an identity token that encloses the (pseudo-)identities of the authenticated user and the target RP, the user attributes, a validity period, etc.
 The token is then forwarded to the RP's redirection endpoint via the user-i window.
-Finally, the RP verifies the token and allows the token holder to log in as the enclosed user (pseudo-)identity.
+Finally, the RP verifies the token and allows the token holder to login as the enclosed user (pseudo-)identity.
 There are scripts in two browser windows (called the \emph{user-r script} and the \emph{user-i script}),
     responsible for communicating with the respective origin web servers
     and also the cross-origin

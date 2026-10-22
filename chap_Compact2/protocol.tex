@@ -334,7 +334,7 @@ where $Iss$ identifies the IdP, $Validity$ indicates the validity period, and $A
 
 
 \noindent 3. {\em Identity-Token Acceptance.}
-The RP receives the identity token and allows the user to log in.
+The RP receives the identity token and allows the user to login.
 \begin{itemize}
 \setlength{\topsep}{0pt}
 \setlength{\partopsep}{0pt}
@@ -349,8 +349,7 @@ the user-i script loads $ReEnptUrl_{RP}$ and $t$,
 The RP verifies the signature and the validity period of the received token, 
 %Then, the RP extracts $PID_{RP}$ from the token, checks if it equals $[t]ID_{RP}$,
 and then calculates $Acct = [t^{-1}]{PID_U}$.
-Only if $Acct$ is meaningful, the RP allows the user to log in.
-
+Only if $Acct$ is meaningful, the RP allows the user to login.
 \end{itemize}
 
 If any verification fails, the flow will be immediately terminated.
