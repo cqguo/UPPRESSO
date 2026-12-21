@@ -17,7 +17,7 @@ According to our design goals %(i.e., the desired security and privacy guarantee
 First of all, security (i.e., RP designation and user identification) is proved with an honest IdP but against \emph{malicious RPs and users}.
 In the proofs, malicious entities could collude \cite{FettKS14,BrowserID,SPRESSO},
   attempting to (\emph{a}) impersonate an honest user to log into some honest RP
-   or (\emph{b}) entice an honest user to log into an honest RP under another's account, 
+   or (\emph{b}) entice an honest user to log into an honest RP as another's account, 
 %These attacks break security of SSO services.
 by arbitrarily manipulating $t$ and/or sending $TK$ to an RP not designated.
 % That is, even an unmatching token manipulated by malicious adversaries, does not break security of UPPRESSO.
@@ -253,7 +253,7 @@ Thus, the adversary succeeds in $\mathcal{G}_R$ with an advantage $\mathbf{Adv}$
 &{\mathbf{Adv}}=|{\rm Pr}_1-{\rm Pr}_2|
 \end{align*}
 
-As depicted in Figure \ref{fig:dalgorithm}, we design a PPT algorithm $\mathcal{D}^*_R$ based on $\mathcal{G}_R$ to solve the elliptic curve decisional Diffie-Hellman (ECDDH) problem: Given $(G, [x]G$, $[y]G$, $[z]G)$, decide whether $z$ is equal to $xy$ or randomly chosen in $\mathbb{Z}_n$, where $G$ is a point on an elliptic curve $\mathbb{E}$ of order $n$, and $x$ and $y$ are integers randomly and independently chosen in $\mathbb{Z}_n$.
+We design a probabilistic polynomial-time (PPT) algorithm $\mathcal{D}^*_R$ based on $\mathcal{G}_R$ in Figure \ref{fig:dalgorithm} to solve the elliptic curve decisional Diffie-Hellman (ECDDH) problem: Given $(G, [x]G$, $[y]G$, $[z]G)$, decide whether $z$ is equal to $xy$ or randomly chosen in $\mathbb{Z}_n$, where $G$ is a point on an elliptic curve $\mathbb{E}$ of order $n$, and $x$ and $y$ are integers randomly and independently chosen in $\mathbb{Z}_n$.
 
 
 The algorithm $\mathcal{D}^*_R$ works as follows. (1) On receiving an input $(G, Q_1=[x]G, Q_2=[y]G, Q_3=[z]G)$,
