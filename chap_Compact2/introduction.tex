@@ -7,19 +7,25 @@ An RP delegates its user identification and authentication to the IdP, which iss
 For instance, when an OIDC user initiates a login to visit an RP,
 the target RP constructs an identity-token request with its identity and redirects it to a trusted IdP.
 After authenticating this user, the IdP issues an identity token binding the identities of the authenticated user and the target RP (i.e., $ID_U$ and $ID_{RP}$), which is returned to the user and then forwarded to the RP.
-Finally, the RP verifies the identity token to determine whether the token holder is allowed to login. Thus, a user maintains only one credential for user authentication to the IdP, instead of multiple credentials for visiting different RPs.
+Finally, the RP verifies the identity token to determine whether to grant the user access.
+The user can thus sign in to multiple RPs with a single set of credentials at the IdP.
 
 %OIDC also provides comprehensive services of identity management, by enabling an IdP to enclose more user attributes in identity tokens, along with the authenticated user's identity. The attributes (e.g., age and hobby) are maintained at the IdP and enclosed in identity tokens after a user's authorization \cite{OpenIDConnect,rfc6749}.
 
-The wide adoption of SSO raises concerns on user privacy, because it facilitates the tracking of a user's login activities  \cite{NIST2017draft, SPRESSO, BrowserID, maler2008venn}. %by interested parties
-To issue identity tokens, an IdP should know the target RP to be visited by a user.
-So a curious IdP could trace a user's all login activities
- \cite{BrowserID, SPRESSO},
-called {\em IdP-based login tracing} in this paper.
-Another privacy threat arises from the fact that RPs learn a user's identity from the identity tokens they receive.
-If an \emph{identical} user identity is enclosed in the tokens for a user to visit different RPs, colluding RPs could link the logins across these RPs %and track the user's activities
-to learn the user's online profile \cite{maler2008venn, FirefoxAccount}.
-This is called {\em RP-based identity linkage}. %in this paper.
+Many web applications offer ``Continue with Google'' as an SSO option on their login pages, allowing users to sign in to multiple applications with a single Google Account.
+In such a login flow, the application (the RP) first directs the user's browser to the sign-in page hosted by Google (the IdP).
+There, she selects her Google Account and, on her first login to the application, explicitly authorizes Google to share her profile information with the application.
+Google then redirects the browser back to the application with an identity token, which the RP verifies to complete the login.
+To provide personalized services, the RP must also be able to recognize returning users via the token.
+YouTube, for example, needs a viewer's identifier to retrieve her watch history and determine whether she has access to Premium features.
+YouTube must therefore map a given viewer's identity tokens to the same identifier across logins.
+To meet this requirement, each token contains a unique user identifier that either serves as the viewer identifier or is uniquely linked to it.
+
+The information exchanged during login can also be used to track a user's activities across RPs in two ways \cite{NIST2017draft, SPRESSO, BrowserID, maler2008venn}.
+First, in the login flow, each identity-token request must identify the target RP to the IdP because the user's explicit consent applies only to that RP.
+A curious IdP can therefore trace the user's logins across RPs \cite{BrowserID, SPRESSO}, a threat we call \emph{IdP-based login tracing}.
+Second, if the IdP includes the same user identifier in tokens issued to different RPs, those RPs can collude to link the user's logins and build a profile of her online activities \cite{maler2008venn, FirefoxAccount}.
+We call this threat \emph{RP-based identity linkage}.
 
 This paper presents UPPRESSO, an Untraceable and Unlinkable Privacy-PREserving Single Sign-On protocol.
 We propose {\em identity transformations} for SSO services,
@@ -32,8 +38,8 @@ Then, the identity token issued by the IdP binds only $PID_U$ and $PID_{RP}$, in
 \begin{figure*}[tb]
   \centering
   \includegraphics[width=0.817\linewidth]{fig/OIDC-pop.pdf}
-  \label{fig:OpenID}
   \caption{The implicit SSO login flow of OIDC with pop-up UX}
+  \label{fig:OpenID}
 \end{figure*}
 
 UPPRESSO prevents both IdP-based login tracing and RP-based identity linkage, while existing privacy-preserving SSO schemes address only one of them \cite{BrowserID, SPRESSO, NIST2017draft, save-flow,POIDC} or introduce another fully-trusted component in addition to the IdP \cite{miso,SPRESSO,up-sso}.

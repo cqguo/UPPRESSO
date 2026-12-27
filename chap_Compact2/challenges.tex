@@ -25,7 +25,7 @@ Meanwhile, in each login the IdP issues an identity token that (\emph{a}) specif
 RP designation prevents malicious RPs from replaying received identity tokens to gain illegal access to other honest RPs as victim users.
 So an RP usually checks the RP (pseudo-)identity enclosed in a token before accepting it 
 \cite{OpenIDConnect,BrowserID,SPRESSO,NIST2017draft,POIDC,save-flow,up-sso,miso}
- and then allows the token holder to login as the specified (pseudo-)identity (i.e., account).
+ and then allows the token holder to log in as the specified (pseudo-)identity (i.e., account).
 
 %The requirements for secure SSO services, i.e., RP designation, user identification, integrity, and confidentiality of identity tokens, have been extensively studied \cite{ArmandoCCCT08, SPRESSO, FettKS14, FettKS16, FettKS17}.
 %Any vulnerabilities that undermine these properties result in various attacks \cite{SomorovskyMSKJ12, WangCW12, ArmandoCCCPS13, ZhouE14, WangZLLYLG15, WangZLG16, YangLLZH16, MainkaMS16, MainkaMSW17, YangLCZ18, YangLS17, ShiWL19, ChenPCTKT14, ccsSunB12, DiscoveringJCS, dimvaLiM16, CaoSBKVC14, TowardsShehabM14}.
@@ -79,7 +79,7 @@ First of all, each registered user owns her account unique at an RP.
 $\mathcal{F}_{Acct\ast}(ID_{U_i}, ID_{RP_j}) = Acct_{i,j}$ is proposed to determine a user's account at an RP.
 An account is \emph{meaningful} at an RP if it belongs to some \emph{registered} user at this RP,
 while a \emph{meaningless} account $A_m$ at $RP_j$ does not belong to any registered user, i.e., $\forall ID_{U_i} \in \mathbbm{ID}_U = \{ID_{U_{i; 1 \leq i \leq s}}\}: A_m \neq \mathcal{F}_{Acct\ast}(ID_{U_i}, ID_{RP_j})$.
-That is, meaningless accounts belongs to ``potential'' users but not registered yet.
+That is, meaningless accounts belong to ``potential'' users but not registered yet.
 
 To ensure IdP untraceability (or prevent IdP-based login tracing),
     a user initiates a login by calculating an \emph{ephemeral} pseudo-identity $PID^l_{RP_j}$  for the target RP and sending an identity-token request for $PID^l_{RP_j}$ (but not $ID_{RP_j}$) to an IdP.
@@ -90,7 +90,7 @@ To ensure RP unlinkability (i.e., prevent RP-based identity linkage),
 %Meanwhile, the calculation of $PID_U$ involves $ID_U$, and then the user is identified implicitly.
 
 On receiving a signed token, the RP calculates the user's \emph{permanent} account (i.e., $Acct_{i,j}$) based on $PID^l_{U_i,j}$ and $PID^l_{RP_j}$,
-and allows the token holder to login as $Acct_{i,j}$.
+and allows the token holder to log in as $Acct_{i,j}$.
 
 Therefore, in addition to $\mathcal{F}_{Acct\ast}(ID_{U}, ID_{RP}) = Acct$,
 we propose the following identity transformations in a login initiated by a user to visit an RP in privacy-preserving SSO:

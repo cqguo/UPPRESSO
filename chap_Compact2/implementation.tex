@@ -11,7 +11,7 @@ All these solutions work with COTS browsers as user agents,
 \subsection{Prototype Implementation}
 \label{subsec:proto-imple}
 
-The UPPRESSO prototype implemented the identity transformations on the NIST P256 elliptic curve where $n \approx 2^{256}$,
+The UPPRESSO prototype implemented the identity transformations on the NIST P-256 elliptic curve where $n \approx 2^{256}$,
 %with RSA-2048 and SHA-256 serving as the digital signature and hash algorithms, respectively. 
 and the IdP was developed on top of MITREid Connect \cite{MITREid}, %certificated by the OpenID Foundation \cite{OIDF},
 with minimal code modifications.
@@ -23,7 +23,7 @@ We developed a Java-based RP SDK with about 310 lines of code on the Spring Boot
 The main function encapsulates the RP operations of UPPRESSO: verify an identity token and derive $Acct$. The cryptographic computations are finished using the Spring Security library.
 Then, an RP can invoke necessary functions by adding less than 10 lines of Java code, to access the services provided by UPPRESSO.
 
-SPRESSO implements all entities by JavaScript based on node.js, while MITREid Connect provides Java implementations of IdP and RP SDK.
+SPRESSO implements all entities by JavaScript based on Node.js, while MITREid Connect provides Java implementations of IdP and RP SDK.
 Thus, in UPPRESSO and MITREid Connect, we implemented RPs based on Spring Boot by integrating the respective SDKs. In all three schemes, the RPs provide the same function of obtaining the user's account from a verified identity token.
 
 %For fair comparisons, MITREid Connect and the UPPRESSO prototype implement the implicit flow of OIDC, while SPRESSO implements a similar flow to forward identity tokens to an RP.

@@ -144,11 +144,28 @@ This mechanism cannot distinguish them.
 % Following the same-origin policy (SOP) \cite{sop} for browser access control, the IdP script sends tokens to both endpoints using \verb+postMessage+.
 %
 Because a browser controls access to web resources following the same-origin policy (SOP) \cite{sop},
-    a user's resources in the honest RP web server is accessible to  the malicious server.
+    a user's resources in the honest RP web server are accessible to  the malicious server.
  For example, it could steal cookies by \verb+window.open('https://RP.com/honest').+ \verb+document.cookie+,
  even if the honest RP restricts only the HTTP requests to specific paths are allowed to access its cookies.
 So this risk is caused by the SOP model of browsers but not our designs,
     and commonly exists in SSO services accessed from COTS browsers \cite{rfc6749,SPRESSO,MITREid,GoogleIdIntegrate,uber}.
+
+\noindent \textbf{Quantum resistance.}
+As discussed in Section~\ref{sec:challenge}, UPPRESSO uses identity transformations to protect users against \emph{IdP-based login tracing} and \emph{RP-based identity linkage}.
+The relationship between identity transformations in SSO and oblivious pseudorandom functions (OPRFs) was characterized in~\cite{understanding-arxiv}.
+In this framework, an OPRF can be used to instantiate the identity-transformation approach only if it satisfies four additional requirements.
+
+Output uniqueness requires different keys to yield distinct outputs for the same input, ensuring that different users have distinct permanent accounts at the same RP.
+Key-identifier freeness requires that protocol messages and public parameters reveal no key identifier that colluding RPs could use to link a user's accounts across their services.
+Collision resistance on the first input prevents an evaluation result for one user from being transformed into a valid account for another user at the same RP, ensuring \emph{user identification}.
+Collision resistance on the second input prevents an evaluation result intended for one RP from being transformed into any valid account at another RP, ensuring \emph{RP designation}.
+
+We narrow the set of post-quantum OPRFs under consideration by excluding schemes that expose persistent key identifiers, provide security only against semi-honest clients, require multiple rounds of online interaction, or introduce additional trust assumptions.
+Representative examples of the remaining schemes include Pedersen's non-threshold OPRF~\cite{pedersen2026threshold}, the block-cipher instantiation of 2Hash~\cite{beullens2025twohash}, and UC-Gold~\cite{yang2025gold}.
+
+Our future work is to analyze whether existing post-quantum OPRFs satisfy the requirements of output uniqueness, key-identifier freeness, and collision resistance.
+From these, we will select a scheme compatible with UPPRESSO's architecture and use it to construct a post-quantum version of UPPRESSO.
+
     
     
     

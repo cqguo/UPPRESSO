@@ -102,7 +102,7 @@ and encrypt the visited RP's domain using an ephemeral key, resulting in extra o
 UPPRESSO requires the least time for generating identity tokens for it receives the token from the IdP without additional processing.
 In this phase MITREid Connect and SPRESSO require extra time as the browser downloads a script from the RP and the forwarder, respectively. % to process the token retrieved from the IdP, which is carried with a URL following the fragment identifier \texttt{#} instead of \texttt{?} due to security considerations \cite{de2014oauth}.
 After receiving an identity token from the IdP, in SPRESSO the user decrypts the RP's domain by scripts and sends it to the RP's redirection endpoint.
-Moreover, SPRESSO takes slightly more time to generate an identity token, as it implements the IdP using node.js and uses a JavaScript cryptographic library that is a little less efficient than the Java library used in the others.
+Moreover, SPRESSO takes slightly more time to generate an identity token, as it implements the IdP using Node.js and uses a JavaScript cryptographic library that is a little less efficient than the Java library used in the others.
 
 Finally, in the identity-token acceptance phase, 
 three solutions take similar amounts of time for the RP to receive a token and accept it.

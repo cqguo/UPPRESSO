@@ -22,7 +22,7 @@ It pops up another window (i.e., the \emph{user-i window}),
     and this request is sent to the IdP's \emph{authorization endpoint} where tokens are issued \cite{rfc6749,OpenIDConnect}.
 After authenticating the user, the IdP issues an identity token that encloses the (pseudo-)identities of the authenticated user and the target RP, the user attributes, a validity period, etc.
 The token is then forwarded to the RP's redirection endpoint via the user-i window.
-Finally, the RP verifies the token and allows the token holder to login as the enclosed user (pseudo-)identity.
+Finally, the RP verifies the token and allows the token holder to log in as the enclosed user (pseudo-)identity.
 There are scripts in two browser windows (called the \emph{user-r script} and the \emph{user-i script}),
     responsible for communicating with the respective origin web servers
     and also the cross-origin
@@ -47,7 +47,7 @@ The UPPRESSO prototype is built with pop-up UX,
     \centering{
     \begin{tabular}{|c|c|c|c|c|c|}
   \hline
-  & \multirow{2}*{\textbf{Solution}} &
+  \multirow{2}*{\textbf{Category}} & \multirow{2}*{\textbf{Solution}} &
   \multicolumn{2}{c|}{\textbf{Privacy Threat}$^{\sharp}$} & \textbf{Extra Trusted} & \textbf{Accounts Derived from} \\ \cline{3-4}
   & & IdP-based Login Tracing & RP-based Identity Linkage & \textbf{Component}$^{\dag}$ & \textbf{User Secret}$^{\ddag}$ \\\hline
 
@@ -56,7 +56,7 @@ The UPPRESSO prototype is built with pop-up UX,
    & SPRESSO \cite{SPRESSO} & $\CIRCLE$ & $\Circle$ & $\LEFTcircle$$^1$ & $\CIRCLE$ \\ \cline{2-6}
    & POIDC \cite{POIDC,save-flow} & $\CIRCLE$ & $\Circle$$^2$ & $\CIRCLE$ & $\CIRCLE$ \\ \cline{2-6}
    & MISO \cite{miso} & $\CIRCLE$ & $\CIRCLE$ & $\Circle$ & $\CIRCLE$ \\ \cline{2-6}
-   & UP-SSO \cite{up-sso} & $\CIRCLE$ & $\CIRCLE$ & $\CIRCLE$ & $\Circle$$^3$ \\ \hline 
+   & UP-SSO \cite{up-sso} & $\CIRCLE$ & $\CIRCLE$ & $\Circle$ & $\CIRCLE$ \\ \hline
   \multirow{5}*{\makecell{Identity\\Federation}} & PRIMA \cite{prima} & $\CIRCLE$ & $\Circle$ & $\CIRCLE$ & $\Circle$ \\ \cline{2-6}
    & PseudoID \cite{PseudoID} & $\CIRCLE$ & $\CIRCLE$ & $\Circle$ & $\Circle$ \\ \cline{2-6}
    & Opaak \cite{Opaak} & $\CIRCLE$ & $\CIRCLE$ & $\CIRCLE$ & $\Circle$ \\ \cline{2-6}
@@ -66,7 +66,11 @@ The UPPRESSO prototype is built with pop-up UX,
    & PP-IDF \cite{ELPASSO,uprov,UnlimitID} & $\CIRCLE$ & $\CIRCLE$ & $\CIRCLE$ & $\Circle$ \\ \cline{2-6}
    & Fabric Idemix \cite{hyperledge-idemix} & $\CIRCLE$ & $\CIRCLE$ & $\CIRCLE$ & $\Circle$ \\ \hline
  % PrivacyPass \cite{privacypass,trusttoken} & $\Circle$ & $\Circle$ & $\Circle$ & $\CIRCLE$ & $\CIRCLE$ & $\Circle$ \\ \hline
-  SSO & UPPRESSO & $\CIRCLE$ & $\CIRCLE$ & $\CIRCLE$ & $\CIRCLE$ \\ \hline
+  \multirow{4}*{\makecell{SSO with\\identity\\transformations}}
+   & ARPSSO~\cite{ARPSSO} & $\CIRCLE$ & $\CIRCLE$ & $\Circle$ & $\CIRCLE$ \\ \cline{2-6}
+   & OPPID~\cite{oppid2025} & $\CIRCLE$ & $\CIRCLE$ & \textemdash & $\CIRCLE$ \\ \cline{2-6}
+   & BISON~\cite{bison2025} & $\CIRCLE$ & $\CIRCLE$ & $\Circle$ & $\CIRCLE$ \\ \cline{2-6}
+   & \textbf{UPPRESSO} & $\CIRCLE$ & $\CIRCLE$ & $\CIRCLE$ & $\CIRCLE$ \\ \hline
 \end{tabular}}
     \label{tbl:comparison-protocol}
 {
@@ -83,8 +87,6 @@ SPRESSO assumes a malicious IdP, so a trusted forwarder server is introduced to 
 A variation of POIDC \cite{POIDC} proposes to also hide a user's identity in the commitment and prove this to the IdP in zero-knowledge,
         but it takes seconds or more to generate such a zero-knowledge proof (ZKP) even for a powerful server \cite{ZKP-BINF,zkp-benchmark,ZKP-GPU},
         which is impracticable for a user agent in SSO.
-\item[3.]
-UP-SSO \cite{up-sso} runs a user-side Intel SGX enclave with a secret to calculate PPIDs.
 %Opaak supports two exclusive pseudonym options: (\emph{a}) linkable within an RP but unlinkable across multiple RPs and (\emph{b}) unlinkable for any pair of actions.
 %
 %\item[4.]
@@ -133,12 +135,35 @@ In SPRESSO an RP creates a one-time tag (i.e., ephemeral pseudo-identity) for ea
 
 MISO \cite{miso} decouples the assignment of PPIDs from an honest IdP,
  to an extra fully-trusted mixer server that calculates a user's PPID based on $ID_U$, $ID_{RP}$ and a secret after it receives the user's identity from the IdP.
-MISO prevents RP-based identity linkage for the RPs receives only PPIDs,
+MISO prevents RP-based identity linkage for the RPs receive only PPIDs,
     and IdP-based login tracing for $ID_{RP}$ is disclosed to the mixer but not the IdP.
 It protects user privacy against even collusive attacks by the IdP and RPs,
-    but the mixer could track a user's all login activities.
+    but the mixer could track all of a user's login activities.
 Similarly, UP-SSO \cite{up-sso} runs a fully-trusted Intel SGX enclave on the user side,
- which is remotely attested by the IdP and receives the secret to generate PPIDs. %for a user, and then both of two privacy threats are eliminated.
+ which is remotely attested by the IdP and used to generate an encrypted RP identifier and a PPID.
+Both are then sent to the IdP for token issuance, and the decryption key is provided to the RP for final authentication. %for a user, and then both of two privacy threats are eliminated.
+
+
+
+\noindent\textbf{Subsequent work following identity transformations.}
+We first proposed the identity-transformation approach for SSO
+(detailed in Sections~\ref{subsec:solutions} and~\ref{subsec:overview})
+in the UPPRESSO preprint~\cite{uppresso-arxiv}.
+Three subsequent SSO schemes share this approach and extend it by broadening the security and privacy guarantees or adapting it to different SSO flows.
+
+ARPSSO \cite{ARPSSO} uses the same identity transformations to achieve \emph{RP anonymization} and \emph{user identity mix-up}.
+It supports the OIDC authorization code flow by introducing anonymous credentials for RP authentication.
+It relies on a trusted third-party script running in the browser to verify the RP's identity and forward the authorization code to the verified RP.
+When redeeming the code, the RP proves to the IdP in zero knowledge that it derived its anonymous identifier by randomizing the signature on a valid credential.
+OPPID \cite{oppid2025} builds upon the identity transformations of UPPRESSO and integrates non-interactive zero-knowledge proofs adapted from AIF-ZKP~\cite{save-flow} to enable anonymous RP authentication.
+Before issuing a token, the IdP verifies that the authentication request originates from a registered RP without learning the RP's identity.
+The paper proposes OPPID for use in standard browsers without plug-ins or extensions but lacks details on the user-side implementation.
+BISON \cite{bison2025} independently employs essentially the same identity transformations to implement a privacy-preserving SSO flow.
+The BISON-OIDC prototype uses a Firefox extension to run the user-side logic that UPPRESSO entrusts to an IdP-supplied script.
+This design hides the target RP's identity even from a malicious IdP.
+
+
+
 
 \noindent\textbf{Privacy-preserving identity federation.}
 % SSO allows a user to log into an RP, without by herself maintaining an account at the RP or holding a long-term secret verified by the RP, so that SSO services are accessible from COTS browsers.
@@ -195,6 +220,32 @@ Anonymous identity federation was formalized and constructed using cryptographic
 Extended features including proxy re-verification \cite{HanCSTWW20}, designated verification \cite{HanCSTW18} and distributed IdP servers \cite{TSAPP}, are also considered. 
 %
 These completely-anonymous authentication services only work for special scenarios and do not support user identification (or account uniqueness) at each RP, a common requirement in most applications.
+
+\noindent\textbf{Summary.}
+Privacy-preserving authentication and authorization schemes fall into two categories depending on whether the RP needs to recognize returning users.
+In \emph{anonymous identity federation}, an RP verifies that a user is authorized to access its service without learning her identity.
+For example, in the schemes of Han et al.~\cite{HanCSTW18,HanCSTWW20}, even colluding RPs cannot link distinct authentication tags to the same user.
+These tags alone cannot serve as the persistent account identifier that OIDC applications use to retrieve a user's history and personalize subsequent visits.
+The second category supports persistent accounts at each RP and addresses \emph{RP-based identity linkage}, \emph{IdP-based login tracing}, or both.
+To prevent RP-based identity linkage, OIDC allows the IdP to assign each user a distinct PPID per RP~\cite{OpenIDConnect}.
+Colluding RPs cannot link a user's accounts by comparing the PPIDs in their identity tokens.
+To prevent IdP-based login tracing, one class of SSO schemes hides the target RP's identity from the IdP.
+For example, SPRESSO~\cite{SPRESSO} replaces the RP identifier with a fresh encrypted tag, while basic POIDC~\cite{POIDC} hashes it with fresh nonces.
+Attempting to prevent both threats by combining conventional PPID assignment with RP hiding poses a dilemma~\cite{POIDC}.
+The IdP needs to identify the target RP to select the correct PPID, a requirement that conflicts with the goal of hiding the RP's identity from the IdP.
+Preventing both threats therefore requires a more sophisticated protocol design.
+
+Existing schemes that prevent both threats follow three main approaches.
+The first, exemplified by UP-SSO~\cite{up-sso}, introduces a trusted component on the user's device.
+By moving part of the IdP's functionality to this component, these schemes enable the IdP to generate a PPID for the target RP without learning the RP's identity.
+The second, exemplified by EL PASSO~\cite{ELPASSO}, requires the client to store a long-term user secret.
+This secret represents the user's identity and enables the client to derive the user identifier presented to the RP independently of the IdP.
+The third is the \emph{identity-transformation approach} that we first proposed in UPPRESSO~\cite{uppresso-arxiv}.
+See Sections~\ref{subsec:solutions} and~\ref{subsec:overview} for details.
+The first approach requires an extra trusted component, while the second requires long-term storage of a user secret on the client.
+These requirements do not match the deployment model of existing SSO systems.
+Of the three, only the identity-transformation approach can be readily integrated into mainstream SSO protocols such as OIDC.
+
 
 \subsection{OPRF-based Applications}
 PrivacyPass \cite{privacypass} and TrustToken \cite{trusttoken} adopted the oblivious pseudo-random function (OPRF) of Hash(EC)DH \cite{oprf-proved,voprf-proved} to sign anonymous tokens. %, with which a user ly accesses protected resources.

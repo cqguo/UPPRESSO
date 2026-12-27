@@ -26,7 +26,7 @@ by arbitrarily manipulating $t$ and/or sending $TK$ to an RP not designated.
 Provided that the security properties are satisfied,
     we analyze the privacy properties \emph{only} for successful logins.
 It makes no sense to track user activities
-     from malicious behaviors deviating from the protocols, resulting unsuccessful logins.
+     from malicious behaviors deviating from the protocols, resulting in unsuccessful logins.
 So no malicious entities are considered in the proofs of privacy.
 In particular, (\emph{a}) IdP untraceability is proved in Section \ref{subsec:IdP-privacy} against \emph{an honest-but-curious IdP}, which tries to infer the identities of the \emph{honest} RPs being visited by an \emph{honest} user,
 and (\emph{b}) RP unlinkability is analyzed in Section \ref{subsec:RP-privacy} against \emph{a group of semi-honest RPs and users} which follow the protocols but share their information,
@@ -74,7 +74,7 @@ In secure SSO systems, an identity token denoted as $TK$, which is requested by 
 
 Let's assume totally $s$ users and $p$ RPs in UPPRESSO,
     whose identities are denoted as $\mathbbm{ID}_U = \mathbbm{u} = \{u_{i; 1 \leq i \leq s}\}$ and $\mathbbm{ID}_{RP} = \{[r_{j;1 \leq j \leq p}]G\}$, respectively.
-$Acct_{i,j}$ and $ID_{RP_j}$ are publicly-known, while $u_{i}$ and $r_{j}$ are kept secret to adversaries.
+$Acct_{i,j}$ and $ID_{RP_j}$ are publicly-known, while $u_{i}$ and $r_{j}$ are kept secret from adversaries.
 %An RP maintains its account set of all registered users, i.e., $\{Acct_i\}_j=\{[u_{i; 1 \leq i \leq s} r_j]G\}$ and $|\{Acct_i\}_j|=s$.
 % There are meaningful accounts $Acct_{i,j}=[u_i]ID_{RP_j} = [u_i r_j]G$ at each RP.
 
@@ -310,7 +310,7 @@ Then, after this instant account synchronization,\footnote{An RP does not straig
  as a newly-registered user;
 otherwise,
 although a malicious user cannot log into this RP as any meaningful account belonging to others according to Theorem \ref{thm-u-id},
- she could log into such an RP as an meaningless but identical account in multiple logins.
+ she could log into such an RP as a meaningless but identical account in multiple logins.
 For example,
     by choosing ($\hat{t}_1$, $\check{t}_1$) and ($\hat{t}_2$, $\check{t}_2$) in two logins
      where $m=\hat{t}_1/\check{t}_1 = \hat{t}_2/\check{t}_2$,
@@ -321,7 +321,7 @@ this malicious user would actually own another account $Acct=[mID_U]ID_{RP} \neq
 
 %\footnote{In this case, $\hat{t}$ and $\check{t}$ are long-term secrets kept by the malicious user, and $\check{t}$ is sent to the RP. For such a malicious user, the system actually provides services of identity federation. Then, even when the IdP is colluding with RPs, the ``meaningless'' accounts belong to this user across RPs cannot be linked because $\hat{t}$ masks the relationship among these accounts.}
 
-The following ``silient'' account synchronization
+The following ``silent'' account synchronization
      leverages \emph{conditional} $PID_{RP}$ checking as below,
 eliminating the communications in the ``active'' synchronization as above.
 When an RP derives some account not in its local account set,
@@ -332,7 +332,7 @@ When an RP derives some account not in its local account set,
     otherwise, it rejects this token binding $PID_{RP} \neq [t]ID_{RP}$.
 In this case, adversaries cannot (\emph{a}) manipulate $t$ to visit the designated RP because $t$ is checked in the equation of $PID_{RP} = [t]ID_{RP}$ 
  or (\emph{b}) induce any RP other than the designated one to accept this token
-    because they cannot solve $t'$ satisfying that $[t']ID_{RP'} = [t]ID_{RP}$, which is equivalent to solve the ECDLP.
+    because they cannot solve $t'$ satisfying that $[t']ID_{RP'} = [t]ID_{RP}$, which is equivalent to solving the ECDLP.
 So the derived account must be meaningful if $PID_{RP}$ is equal to $[t]ID_{RP}$.
 
 
